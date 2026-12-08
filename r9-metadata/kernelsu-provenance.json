@@ -1,0 +1,14 @@
+{
+  "upstream": "https://github.com/tiann/KernelSU",
+  "tag": "v0.9.5",
+  "commit": "b766b98513b5a7eb33bc1c4a76b5702bf1288f07",
+  "ksu_version": 11872,
+  "integration": "built-in via Kprobes; only chopin_miui_defconfig enables KSU",
+  "changes": [
+    "KSU defaults to n so other boards remain opt-in",
+    "vendored source fallback version pinned to 11872"
+  ],
+  "path_umount_backport": false,
+  "manager_apk": "KernelSU_v0.9.5_11872-release.apk",
+  "manager_apk_sha256": "8384b08fb8c4cf1314fa87aff80839faf284d22eeff41a8319e8eaa1336f1e7b"
+}

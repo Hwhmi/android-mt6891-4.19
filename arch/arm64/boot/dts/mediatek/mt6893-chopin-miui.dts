@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: GPL-2.0
+#include "mt6893.dts"
+
+/* LK falls back to the signed stock chopin DTBO. */
+/ {
+	mmc_fixed_3v3: fixedregulator@0 {
+		compatible = "regulator-fixed";
+		status = "disabled";
+	};
+
+	mmc_fixed_1v8_io: fixedregulator@1 {
+		compatible = "regulator-fixed";
+		status = "disabled";
+	};
+
+	usb0phy: usb-phy0@11e40000 {
+	};
+};
+
+&chosen {
+	/* Keep LK's 2048-byte command line budget for its runtime arguments. */
+	/* Legacy MIUI nodes cannot satisfy automatic supplier links. */
+	bootargs = "console=ttyS0,921600n1 root=/dev/ram swiotlb=noforce firmware_class.path=/vendor/firmware loglevel=8 ignore_loglevel initcall_debug of_devlink=0";
+};
+
+/* The physical gaming shoulder keys belong to ares. */
+&gamekey {
+	status = "disabled";
+};
